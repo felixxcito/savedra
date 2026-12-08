@@ -82,6 +82,10 @@ main {
   animation: fadeIn var(--transition);
 }
 
+.view:not(.hidden) {
+  display: block;
+}
+
 .view.hidden {
   display: none;
 }

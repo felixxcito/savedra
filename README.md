@@ -1,4 +1,4 @@
-# Acrópolis - Programación III
+# Configurador Web - Programación III
 
 Configurador de paletas de colores para una página web, desarrollado como entrega de la materia **Programación III (PRO04405)** - Universidad José Antonio Páez, Facultad de Ingeniería, Carrera de Computación.
 
