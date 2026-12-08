@@ -1,0 +1,71 @@
+:root {
+  /* ===== Temas base ===== */
+  --bg: #ffffff;
+  --bg-secondary: #f8fafc;
+  --text: #0f172a;
+  --text-secondary: #64748b;
+  --border: #e2e8f0;
+  --card-bg: #ffffff;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+
+  /* ===== Paleta dinámica (configurador) ===== */
+  --palette-primary: #2563eb;
+  --palette-secondary: #64748b;
+  --palette-background: #ffffff;
+  --palette-surface: #f1f5f9;
+  --palette-text: #0f172a;
+  --palette-accent: #0ea5e9;
+  --palette-error: #ef4444;
+
+  /* ===== Tipografía ===== */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-size-base: 16px;
+
+  /* ===== Utilidades ===== */
+  --radius: 0.75rem;
+  --transition: 0.3s ease;
+}
+
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --bg-secondary: #1e293b;
+  --text: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border: #334155;
+  --card-bg: #1e293b;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--font-size-base);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  transition: background var(--transition), color var(--transition);
+}
+
+a {
+  color: var(--palette-primary);
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.hidden {
+  display: none !important;
+}
