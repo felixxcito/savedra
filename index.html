@@ -5,105 +5,232 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Configurador Web - Programación III</title>
     <link rel="stylesheet" href="css/variables.css" />
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/home.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+    <link rel="stylesheet" href="css/palette.css" />
   </head>
   <body>
-    <!-- Navbar -->
+    <!-- ============================================================
+         NAVBAR
+         ============================================================ -->
     <nav class="navbar">
       <div class="nav-brand">
         <span>🎨</span> Configurador Web
       </div>
 
       <ul class="nav-menu">
-        <li><a href="#" class="nav-link" data-view="view-home">Home</a></li>
-        <li><a href="#" class="nav-link" data-view="view-login">Login</a></li>
-        <li><a href="#" class="nav-link" data-view="view-register">Registro</a></li>
-        <li><a href="#" class="nav-link" data-view="view-palette">Paletas</a></li>
+        <li>
+          <a href="#view-home" class="nav-link" data-view="view-home">Home</a>
+        </li>
+        <li>
+          <a href="#view-login" class="nav-link" data-view="view-login">Login</a>
+        </li>
+        <li>
+          <a href="#view-register" class="nav-link" data-view="view-register">Registro</a>
+        </li>
+        <li>
+          <a href="#view-palette" class="nav-link" data-view="view-palette">Paletas</a>
+        </li>
       </ul>
 
-      <div class="theme-toggle" id="theme-toggle" title="Cambiar tema claro/oscuro">
-        <span id="theme-icon">☀️</span>
-        <span>Tema</span>
-      </div>
+      <div class="nav-actions">
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          title="Cambiar tema claro / oscuro"
+        >
+          <span id="theme-icon">☀️</span>
+          <span>Tema</span>
+        </button>
 
-      <div id="user-info" class="user-info hidden"></div>
-      <div id="auth-links">
-        <a href="#" class="nav-link" data-view="view-login">Iniciar sesión</a>
-        <a href="#" class="nav-link" data-view="view-register">Registrarse</a>
+        <div id="user-info" class="user-info hidden"></div>
+
+        <div id="auth-links">
+          <a href="#view-login" class="nav-link" data-view="view-login"
+            >Iniciar sesión</a
+          >
+          <a href="#view-register" class="nav-link" data-view="view-register"
+            >Registrarse</a
+          >
+        </div>
       </div>
     </nav>
 
+    <!-- ============================================================
+         MAIN CONTENT
+         ============================================================ -->
     <main>
-      <!-- VISTA: HOME / ACROPOLIS -->
+      <!-- VISTA: HOME ACADÉMICO -->
       <section id="view-home" class="view">
-        <div id="home-content"></div>
+        <div class="section-header">
+          <h2>
+            Académico - Programación III
+            <span class="badge">PRO04405</span>
+          </h2>
+        </div>
+
+        <!-- Encabezado de la materia -->
+        <div class="materia-hero">
+          <h1>Programación III</h1>
+          <div class="materia-meta" id="materia-meta"></div>
+        </div>
+
+        <!-- Competencia General -->
+        <div class="card competencia-card">
+          <div class="card-body">
+            <h2>Competencia General</h2>
+            <div id="competencia-contenido"></div>
+          </div>
+        </div>
+
+        <!-- Unidades de aprendizaje -->
+        <div class="unidades-section">
+          <h2 class="mb-3">Unidades de Aprendizaje</h2>
+          <div class="unidades-grid" id="unidades-list"></div>
+        </div>
+
+        <!-- Estrategias y referencias -->
+        <div class="info-section">
+          <h3>Estrategias Metodológicas</h3>
+          <ul id="estrategias-list" class="mb-4"></ul>
+
+          <h3 class="mt-3">Referencias Bibliográficas</h3>
+          <ul class="referencias-list" id="referencias-list"></ul>
+        </div>
       </section>
 
       <!-- VISTA: LOGIN -->
       <section id="view-login" class="view hidden">
-        <div class="form-card">
-          <h2 style="margin-bottom: 1rem; color: var(--text);">Iniciar sesión</h2>
-          <div id="login-alert" class="alert alert-error hidden"></div>
-          <form id="login-form">
-            <div class="form-group">
-              <label for="login-user">Usuario</label>
-              <input type="text" id="login-user" required />
+        <div class="auth-wrapper">
+          <div class="auth-card">
+            <div class="auth-header">
+              <h2>Iniciar sesión</h2>
+              <p>Acceso para profesores y estudiantes</p>
             </div>
-            <div class="form-group">
-              <label for="login-pass">Contraseña</label>
-              <input type="password" id="login-pass" required />
+
+            <div id="login-alert" class="alert alert-error hidden"></div>
+
+            <form id="login-form">
+              <div class="form-group">
+                <label for="login-correo">Correo electrónico</label>
+                <input
+                  type="email"
+                  id="login-correo"
+                  class="form-control"
+                  placeholder="profesor@ujap.edu"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="login-contrasena">Contraseña</label>
+                <input
+                  type="password"
+                  id="login-contrasena"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <button type="submit" class="btn btn-primary btn-auth">
+                Iniciar sesión
+              </button>
+            </form>
+
+            <div class="form-footer">
+              ¿No tienes cuenta?{" "}
+              <a href="#view-register">Regístrate como profesor</a>
             </div>
-            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">
-              Acceso para <strong>profesor</strong> y <strong>estudiante</strong>.
-            </p>
-            <button type="submit" class="btn btn-primary btn-block">Ingresar</button>
-          </form>
-          <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-secondary);">
-            ¿No tienes cuenta? <a href="#" data-view="view-register">Regístrate aquí</a>
-          </p>
+          </div>
         </div>
       </section>
 
-      <!-- VISTA: REGISTRO -->
+      <!-- VISTA: REGISTRO (solo profesores) -->
       <section id="view-register" class="view hidden">
-        <div class="form-card">
-          <h2 style="margin-bottom: 1rem; color: var(--text);">Registro de usuario</h2>
-          <div id="register-alert" class="alert alert-error hidden"></div>
-          <form id="register-form">
-            <div class="form-group">
-              <label for="reg-user">Usuario</label>
-              <input type="text" id="reg-user" required />
+        <div class="auth-wrapper">
+          <div class="auth-card">
+            <div class="auth-header">
+              <h2>Registro de Profesor</h2>
+              <p>Crea tu cuenta docente en la plataforma</p>
             </div>
-            <div class="form-group">
-              <label for="reg-pass">Contraseña</label>
-              <input type="password" id="reg-pass" required />
+
+            <div id="register-alert" class="alert alert-error hidden"></div>
+
+            <form id="register-form">
+              <div class="form-group">
+                <label for="reg-nombre">Nombre completo</label>
+                <input
+                  type="text"
+                  id="reg-nombre"
+                  class="form-control"
+                  placeholder="Felix Arocha"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="reg-correo">Correo institucional</label>
+                <input
+                  type="email"
+                  id="reg-correo"
+                  class="form-control"
+                  placeholder="nombre@ujap.edu"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="reg-contrasena">Contraseña</label>
+                <input
+                  type="password"
+                  id="reg-contrasena"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="reg-rol">Rol</label>
+                <select id="reg-rol" class="form-select" required>
+                  <option value="">Selecciona un rol</option>
+                  <option value="profesor">Profesor</option>
+                </select>
+                <p class="form-text">
+                  El registro está disponible exclusivamente para profesores.
+                  Los estudiantes acceden mediante login con credenciales
+                  proporcionadas por la dirección académica.
+                </p>
+              </div>
+              <button type="submit" class="btn btn-primary btn-auth">
+                Crear cuenta
+              </button>
+            </form>
+
+            <div class="form-footer">
+              ¿Ya tienes cuenta?{" "}
+              <a href="#view-login">Inicia sesión aquí</a>
             </div>
-            <div class="form-group">
-              <label for="reg-role">Rol</label>
-              <select id="reg-role" required>
-                <option value="">Selecciona un rol</option>
-                <option value="profesor">Profesor</option>
-                <option value="estudiante">Estudiante</option>
-              </select>
-            </div>
-            <button type="submit" class="btn btn-primary btn-block">Crear cuenta</button>
-          </form>
-          <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-secondary);">
-            ¿Ya tienes cuenta? <a href="#" data-view="view-login">Inicia sesión aquí</a>
-          </p>
+          </div>
         </div>
       </section>
 
       <!-- VISTA: CONFIGURADOR DE PALETAS -->
       <section id="view-palette" class="view hidden">
+        <div class="section-header">
+          <h2>Configurador de Colores y Tipografía</h2>
+        </div>
+
         <div class="palette-layout">
-          <!-- Formulario y controles -->
-          <div class="palette-form">
+          <!-- Panel de controles -->
+          <div class="palette-form-panel">
             <h3>Configurar paleta</h3>
             <form id="palette-form">
-              <div class="form-group" style="margin-bottom: 1rem;">
+              <div class="form-group">
                 <label for="palette-name">Nombre de la paleta</label>
-                <input type="text" id="palette-name" placeholder="Mi paleta" required />
+                <input
+                  type="text"
+                  id="palette-name"
+                  class="form-control"
+                  placeholder="Mi paleta personalizada"
+                  required
+                />
               </div>
 
               <div class="color-control">
@@ -113,6 +240,10 @@
               <div class="color-control">
                 <label>Secundario</label>
                 <input type="color" id="color-secondary" value="#64748b" />
+              </div>
+              <div class="color-control">
+                <label>Acento</label>
+                <input type="color" id="color-accent" value="#0ea5e9" />
               </div>
               <div class="color-control">
                 <label>Fondo</label>
@@ -127,8 +258,12 @@
                 <input type="color" id="color-text" value="#0f172a" />
               </div>
               <div class="color-control">
-                <label>Acento</label>
-                <input type="color" id="color-accent" value="#0ea5e9" />
+                <label>Texto secundario</label>
+                <input type="color" id="color-textSecondary" value="#64748b" />
+              </div>
+              <div class="color-control">
+                <label>Bordes</label>
+                <input type="color" id="color-border" value="#e2e8f0" />
               </div>
               <div class="color-control">
                 <label>Error</label>
@@ -144,43 +279,38 @@
 
             <div class="tema-row">
               <label>Tema de la vista previa</label>
-              <button type="button" id="preview-theme-toggle" class="btn btn-outline">
+              <button
+                type="button"
+                id="preview-theme-toggle"
+                class="btn btn-outline"
+              >
                 ☀️ Claro
               </button>
             </div>
 
+            <!-- Daltonismo -->
             <div class="daltonism-section">
-              <h3>Test de daltonismo</h3>
+              <h3>Test de daltonismo (Accesibilidad)</h3>
               <div class="daltonism-control">
-                <label>Tipo de daltonismo</label>
-                <select id="daltonism-select">
-                  <option value="none">Ninguno</option>
-                  <option value="protanopia">Protanopía</option>
-                  <option value="deuteranopia">Deuteranopía</option>
-                  <option value="tritanopia">Tritanopía</option>
-                  <option value="achromatopsia">Acromatopsia</option>
-                </select>
-                <span id="daltonism-indicator" class="daltonism-indicator text-success">
-                  Sin simulación
-                </span>
+                <label>Tipo de visión</label>
+                <select id="daltonism-select"></select>
               </div>
-              <div class="contraste" id="contraste-info"></div>
+              <span id="daltonism-indicator" class="daltonism-indicator text-success">
+                Visión normal
+              </span>
+              <div id="contraste-info" class="contraste"></div>
             </div>
 
+            <!-- Tipografía -->
             <div class="typography-section">
               <h3>Tipografía</h3>
               <div class="typography-control">
-                <label>Fuente</label>
+                <label>Familia tipográfica</label>
                 <select id="typography-font"></select>
               </div>
               <div class="typography-control">
                 <label>Tamaño base</label>
-                <select id="typography-size">
-                  <option value="14px">14px</option>
-                  <option value="16px" selected>16px</option>
-                  <option value="18px">18px</option>
-                  <option value="20px">20px</option>
-                </select>
+                <select id="typography-size"></select>
               </div>
             </div>
           </div>
@@ -192,312 +322,210 @@
             <div class="preview-header">
               <h2>Mi Página Web</h2>
               <div class="preview-actions">
-                <button class="btn btn-outline btn-outline-preview">Botón secundario</button>
-                <button class="btn btn-preview">Botón primario</button>
+                <button class="btn btn-outline btn-ghost">Botón secundario</button>
+                <button class="btn btn-primary">Botón primario</button>
               </div>
             </div>
 
             <div class="preview-hero">
-              <h3>Bienvenido a la Acrópolis</h3>
-              <p>Esta es una vista previa de cómo se vería tu sitio con la paleta seleccionada.</p>
+              <h3>Bienvenido a Programación III</h3>
+              <p>
+                Esta es una vista previa de cómo se vería tu sitio con la paleta y tipografía seleccionadas.
+              </p>
             </div>
 
             <div class="preview-grid">
               <div class="preview-card-item">
-                <h4>Programación III</h4>
-                <p>Materia de la carrera de Computación.</p>
-              </div>
-              <div class="preview-card-item">
-                <h4>Competencias</h4>
-                <p>Diseña e implementa algoritmos robustos.</p>
+                <h4>Competencia General</h4>
+                <p>Diseña e implementa algoritmos robustos y eficientes.</p>
               </div>
               <div class="preview-card-item">
                 <h4>Unidades</h4>
-                <p>4 unidades de aprendizaje.</p>
+                <p>4 unidades de aprendizaje obligatorias.</p>
               </div>
               <div class="preview-card-item">
                 <h4>Accesibilidad</h4>
-                <p>Test de daltonismo incluido.</p>
+                <p>Test de daltonismo y contraste WCAG incluido.</p>
+              </div>
+              <div class="preview-card-item">
+                <h4>Tema</h4>
+                <p>Modo claro y oscuro disponible.</p>
               </div>
             </div>
 
             <div class="preview-actions" style="margin-top: auto;">
-              <button class="btn btn-outline btn-outline-preview">Ver más</button>
-              <button class="btn btn-preview">Contacto</button>
+              <button class="btn btn-outline btn-ghost">Ver más</button>
+              <button class="btn btn-primary">Contacto</button>
             </div>
           </div>
         </div>
 
-        <!-- Lista de paletas guardadas -->
+        <!-- Paletas guardadas -->
         <div class="palettes-section">
           <h3>Mis paletas guardadas</h3>
-          <div id="palette-list" class="palette-list">
-            <!-- Se inyecta por JS -->
-          </div>
-          <p id="no-palettes" style="font-size:0.875rem; color:var(--text-secondary); display:none;">
-            No tienes paletas guardadas aún.
-          </p>
+          <div id="palette-list" class="palette-list"></div>
         </div>
       </section>
     </main>
 
+    <!-- ============================================================
+         FOOTER
+         ============================================================ -->
     <footer>
-      <p>Proyecto de Programación III (PRO04405) · Universidad José Antonio Páez</p>
-      <p>Felix Arocha · Entrega configurador de paletas de colores</p>
+      <p>
+        Proyecto Académico - Programación III (PRO04405) ·
+        Universidad José Antonio Páez · Facultad de Ingeniería · Carrera de Computación
+      </p>
+      <p>Configurador de paletas de colores · Entrega académica</p>
     </footer>
 
-    <script src="js/auth.js"></script>
-    <script src="js/palette.js"></script>
-    <script src="js/daltonism.js"></script>
-    <script src="js/typography.js"></script>
-    <script src="js/home.js"></script>
-    <script src="js/main.js"></script>
-
     <!-- ============================================================
-         Lógica de vistas (auth, paletas, daltonismo, tipografía)
+         MÓDULOS JAVASCRIPT (ES Modules)
          ============================================================ -->
-    <script>
-      /* ---------- Login ---------- */
-      const loginForm = document.getElementById('login-form');
-      const loginAlert = document.getElementById('login-alert');
-      if (loginForm) {
-        loginForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const user = document.getElementById('login-user').value;
-          const pass = document.getElementById('login-pass').value;
-          try {
-            acropolisAuth.login(user, pass);
-            loginAlert.classList.add('hidden');
-            document.getElementById('main-view-router').scrollIntoView({ behavior: 'smooth' });
-            window.dispatchEvent(new CustomEvent('authChanged'));
-            location.reload();
-          } catch (err) {
-            loginAlert.textContent = err.message;
-            loginAlert.classList.remove('hidden');
+    <script type="module">
+      import { appState } from "./js/state.js";
+      import { initRouter, navigateTo } from "./js/router.js";
+      import { initTheme, setupThemeToggle } from "./js/theme.js";
+      import { initTypography } from "./js/typography.js";
+      import { seedDemoUsers } from "./js/auth.js";
+      import { initDaltonism } from "./js/daltonism.js";
+      import {
+        initPreviewSync,
+        initPreviewThemeToggle,
+        restorePreviewState,
+      } from "./js/preview.js";
+      import { handlePaletteForm, renderPalettes } from "./js/palette.js";
+      import { renderHome } from "./js/home.js";
+
+      document.addEventListener("DOMContentLoaded", () => {
+        /* 1. Usuarios de prueba */
+        seedDemoUsers();
+
+        /* 2. Tema */
+        initTheme();
+
+        /* 3. Router */
+        initRouter((viewId) => {
+          if (viewId === "view-home") renderHome();
+          if (viewId === "view-palette") {
+            renderPalettes("palette-list");
+            restorePreviewState();
           }
         });
-      }
 
-      /* ---------- Registro ---------- */
-      const registerForm = document.getElementById('register-form');
-      const registerAlert = document.getElementById('register-alert');
-      if (registerForm) {
-        registerForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const user = document.getElementById('reg-user').value;
-          const pass = document.getElementById('reg-pass').value;
-          const role = document.getElementById('reg-role').value;
-          try {
-            acropolisAuth.register(user, pass, role);
-            registerAlert.classList.add('hidden');
-            alert('Usuario registrado correctamente. Ahora puedes iniciar sesión.');
-            document.querySelector('[data-view="view-login"]').click();
-          } catch (err) {
-            registerAlert.textContent = err.message;
-            registerAlert.classList.remove('hidden');
-          }
+        /* 4. Toggle tema navbar */
+        setupThemeToggle("theme-toggle", "theme-icon");
+
+        /* 5. Toggle tema vista previa */
+        initPreviewThemeToggle("preview-theme-toggle");
+
+        /* 6. Sincronización en tiempo real */
+        initPreviewSync("palette-form");
+
+        /* 7. Formulario de paletas */
+        handlePaletteForm("palette-form", () => {
+          renderPalettes("palette-list");
         });
-      }
 
-      /* ---------- Paletas ---------- */
-      const paletteForm = document.getElementById('palette-form');
-      const paletteListEl = document.getElementById('palette-list');
-      const noPalettesEl = document.getElementById('no-palettes');
-      const editingId = document.createElement('span'); // hidden input para editar
-      editingId.style.display = 'none';
-      editingId.id = 'editing-palette-id';
-      paletteForm.parentNode.insertBefore(editingId, paletteForm);
+        /* 8. Tipografía */
+        initTypography();
 
-      const colorInputs = {
-        primary: document.getElementById('color-primary'),
-        secondary: document.getElementById('color-secondary'),
-        background: document.getElementById('color-background'),
-        surface: document.getElementById('color-surface'),
-        text: document.getElementById('color-text'),
-        accent: document.getElementById('color-accent'),
-        error: document.getElementById('color-error'),
-      };
+        /* 9. Daltonismo */
+        initDaltonism(
+          "daltonism-select",
+          "daltonism-indicator",
+          "preview-area"
+        );
 
-      function getFormColors() {
-        const colors = {};
-        Object.entries(colorInputs).forEach(([key, input]) => {
-          colors[key] = input.value;
+        /* 10. Render inicial */
+        renderHome();
+
+        /* 11. Paletas iniciales */
+        renderPalettes("palette-list");
+        restorePreviewState();
+
+        /* 12. Suscripción a cambios de sesión */
+        appState.subscribe(() => {
+          updateAuthUI();
         });
-        return colors;
-      }
+        updateAuthUI();
 
-      function setFormColors(colors) {
-        Object.entries(colors).forEach(([key, value]) => {
-          if (colorInputs[key]) colorInputs[key].value = value;
-        });
-      }
+        /* 13. Formularios de auth */
+        document.addEventListener("submit", (e) => {
+          if (e.target.id === "login-form") {
+            e.preventDefault();
+            const correo = document.getElementById("login-correo").value;
+            const contrasena = document.getElementById("login-contrasena").value;
+            const alertEl = document.getElementById("login-alert");
 
-      function renderPalettes() {
-        const palettes = acropolisPalette.getPalettes();
-        if (palettes.length === 0) {
-          paletteListEl.innerHTML = '';
-          noPalettesEl.style.display = 'block';
-          return;
-        }
-        noPalettesEl.style.display = 'none';
-        paletteListEl.innerHTML = palettes
-          .map(
-            (p) => `
-            <div class="palette-item">
-              <div>
-                <div class="palette-swatch" style="background:${p.colors.primary}"></div>
-              </div>
-              <div class="palette-info">
-                <div class="palette-name">${escapeHtml(p.name)}</div>
-                <div class="palette-meta">${new Date(p.createdAt).toLocaleDateString()}</div>
-              </div>
-              <div class="palette-actions-group">
-                <button class="btn btn-outline" onclick="appUsePalette('${p.id}')">Usar</button>
-                <button class="btn btn-outline" onclick="appEditPalette('${p.id}')">Editar</button>
-                <button class="btn btn-danger" onclick="appDeletePalette('${p.id}')">Eliminar</button>
-              </div>
-            </div>
-          `
-          )
-          .join('');
-      }
-
-      window.appUsePalette = (id) => {
-        const p = acropolisPalette.getPalette(id);
-        if (!p) return;
-        setFormColors(p.colors);
-        acropolisPalette.applyPalette(p.colors);
-        document.getElementById('palette-name').value = p.name;
-        editingId.textContent = p.id;
-        acropolisPalette.setCurrentPalette(p);
-        alert('Paleta aplicada a la vista previa');
-      };
-
-      window.appEditPalette = (id) => {
-        const p = acropolisPalette.getPalette(id);
-        if (!p) return;
-        document.getElementById('palette-name').value = p.name;
-        setFormColors(p.colors);
-        editingId.textContent = p.id;
-      };
-
-      window.appDeletePalette = (id) => {
-        if (!confirm('¿Estás seguro de eliminar esta paleta?')) return;
-        acropolisPalette.deletePalette(id);
-        renderPalettes();
-      };
-
-      if (paletteForm) {
-        paletteForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const name = document.getElementById('palette-name').value.trim();
-          if (!name) {
-            alert('Ingresa un nombre para la paleta');
-            return;
-          }
-          const colors = getFormColors();
-          const id = editingId.textContent;
-          try {
-            if (id) {
-              acropolisPalette.updatePalette(id, { name, colors });
-              editingId.textContent = '';
-            } else {
-              acropolisPalette.createPalette(name, colors);
-            }
-            document.getElementById('palette-name').value = '';
-            Object.values(colorInputs).forEach((input) => {
-              input.value = '';
+            import("./js/auth.js").then(async ({ login }) => {
+              try {
+                await login({ correo, contrasena });
+                alertEl.classList.add("hidden");
+                navigateTo("view-home");
+              } catch (err) {
+                alertEl.textContent = err.message;
+                alertEl.classList.remove("hidden");
+              }
             });
-            renderPalettes();
-            alert('Paleta guardada correctamente');
-          } catch (err) {
-            alert(err.message);
+          }
+
+          if (e.target.id === "register-form") {
+            e.preventDefault();
+            const nombre = document.getElementById("reg-nombre").value;
+            const correo = document.getElementById("reg-correo").value;
+            const contrasena = document.getElementById("reg-contrasena").value;
+            const rol = document.getElementById("reg-rol").value;
+            const alertEl = document.getElementById("register-alert");
+
+            import("./js/auth.js").then(async ({ register }) => {
+              try {
+                await register({ nombre, correo, contrasena, rol });
+                alertEl.classList.add("hidden");
+                alert("Registro exitoso. Ahora puedes iniciar sesión.");
+                navigateTo("view-login");
+              } catch (err) {
+                alertEl.textContent = err.message;
+                alertEl.classList.remove("hidden");
+              }
+            });
           }
         });
-      }
-
-      /* ---------- Vista previa en tiempo real ---------- */
-      function applyLivePreview() {
-        const colors = getFormColors();
-        acropolisPalette.applyPalette(colors);
-        const name = document.getElementById('palette-name').value.trim() || 'Sin nombre';
-        document.querySelector('.preview-header h2').textContent = name;
-      }
-
-      Object.values(colorInputs).forEach((input) => {
-        input.addEventListener('input', applyLivePreview);
       });
 
-      /* ---------- Tema vista previa ---------- */
-      const previewThemeBtn = document.getElementById('preview-theme-toggle');
-      if (previewThemeBtn) {
-        let previewDark = false;
-        previewThemeBtn.addEventListener('click', () => {
-          previewDark = !previewDark;
-          const preview = document.getElementById('preview-area');
-          if (previewDark) {
-            preview.setAttribute('data-theme', 'dark');
-            previewThemeBtn.textContent = '🌙 Oscuro';
-          } else {
-            preview.removeAttribute('data-theme');
-            previewThemeBtn.textContent = '☀️ Claro';
+      function updateAuthUI() {
+        const authLinks = document.getElementById("auth-links");
+        const userInfo = document.getElementById("user-info");
+        if (!authLinks || !userInfo) return;
+
+        if (appState.session) {
+          authLinks.classList.add("hidden");
+          userInfo.classList.remove("hidden");
+          const roleBadge =
+            appState.session.rol === "profesor" ? "Profesor" : "Estudiante";
+          userInfo.innerHTML = `
+            <span>Hola, <strong>${escapeHtml(appState.session.nombre)}</strong></span>
+            <span class="user-badge">${roleBadge}</span>
+            <button class="btn btn-sm btn-outline" id="logout-btn">Cerrar sesión</button>
+          `;
+          const logoutBtn = document.getElementById("logout-btn");
+          if (logoutBtn) {
+            logoutBtn.addEventListener("click", (e) => {
+              e.preventDefault();
+              import("./js/auth.js").then(({ logout }) => {
+                logout();
+                navigateTo("view-home");
+              });
+            });
           }
-        });
+        } else {
+          authLinks.classList.remove("hidden");
+          userInfo.classList.add("hidden");
+        }
       }
 
-      /* ---------- Daltonismo ---------- */
-      const daltonismSelect = document.getElementById('daltonism-select');
-      if (daltonismSelect) {
-        daltonismSelect.value = acropolisDaltonism.getDaltonism();
-        daltonismSelect.addEventListener('change', (e) => {
-          acropolisDaltonism.setDaltonism(e.target.value);
-          updateContrasteInfo();
-        });
-      }
-
-      function updateContrasteInfo() {
-        const info = document.getElementById('contraste-info');
-        if (!info) return;
-        const colors = getFormColors();
-        const ratio = acropolisDaltonism.checkContrast(colors.primary, colors.text);
-        const tipo = acropolisDaltonism.getDaltonism();
-        info.innerHTML = `
-          <p><strong>Contraste primario vs texto:</strong> ${ratio}:1</p>
-          <p>Tipo de daltonismo seleccionado: <strong>${tipo}</strong></p>
-        `;
-      }
-      if (daltonismSelect) updateContrasteInfo();
-
-      /* ---------- Tipografía ---------- */
-      const typoFont = document.getElementById('typography-font');
-      const typoSize = document.getElementById('typography-size');
-      if (typoFont && typoSize) {
-        acropolisTypography.FONTS.forEach((f) => {
-          const opt = document.createElement('option');
-          opt.value = f;
-          opt.textContent = f.split(',')[0];
-          typoFont.appendChild(opt);
-        });
-        const currentTy = acropolisTypography.getTypography();
-        typoFont.value = currentTy.fontFamily;
-        typoSize.value = currentTy.fontSize;
-
-        typoFont.addEventListener('change', (e) => {
-          acropolisTypography.setTypography({ fontFamily: e.target.value, fontSize: typoSize.value });
-        });
-        typoSize.addEventListener('change', (e) => {
-          acropolisTypography.setTypography({ fontFamily: typoFont.value, fontSize: e.target.value });
-        });
-      }
-
-      /* ---------- Render inicial ---------- */
-      renderPalettes();
-    </script>
-
-    <script>
-      /* Pequeño helper para escapar HTML */
       function escapeHtml(text) {
-        const div = document.createElement('div');
+        const div = document.createElement("div");
         div.textContent = text;
         return div.innerHTML;
       }

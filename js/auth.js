@@ -1,8 +1,12 @@
 /* ============================================================
-   Módulo de autenticación (localStorage)
+   AUTENTICACIÓN - Mock de API (fácilmente conectable a backend real)
+   Registro: EXCLUSIVAMENTE para profesores
+   Login: Profesores y Estudiantes
    ============================================================ */
-const USERS_KEY = 'acropolis_users';
-const SESSION_KEY = 'acropolis_session';
+
+import { appState } from "./state.js";
+
+const USERS_KEY = "webconfig_users";
 
 function getUsers() {
   try {
@@ -16,72 +20,115 @@ function saveUsers(users) {
   localStorage.setItem(USERS_KEY, JSON.stringify(users));
 }
 
-function register(username, password, role) {
+/* ============================================================
+   API MOCK - Registro
+   ============================================================ */
+export async function register({ nombre, correo, contrasena, rol }) {
+  /* Simulamos latencia de red */
+  await _delay(400);
+
   const users = getUsers();
-  if (users.find((u) => u.username === username)) {
-    throw new Error('El usuario ya existe');
+
+  if (users.find((u) => u.correo === correo)) {
+    throw new Error("Ya existe un usuario con este correo electrónico");
   }
-  if (!['profesor', 'estudiante'].includes(role)) {
-    throw new Error('Rol inválido');
+
+  if (rol !== "profesor") {
+    throw new Error("El registro está disponible exclusivamente para profesores");
   }
+
   const user = {
     id: Date.now().toString(),
-    username,
-    password,
-    role,
-    createdAt: new Date().toISOString(),
+    nombre,
+    correo,
+    rol,
+    fechaRegistro: new Date().toISOString(),
   };
+
   users.push(user);
   saveUsers(users);
-  return user;
+
+  return { ...user, contrasena: "***ocultado***" };
 }
 
-function login(username, password) {
+/* ============================================================
+   API MOCK - Login
+   ============================================================ */
+export async function login({ correo, contrasena }) {
+  await _delay(500);
+
   const users = getUsers();
-  const user = users.find(
-    (u) => u.username === username && u.password === password
-  );
+  const user = users.find((u) => u.correo === correo);
+
   if (!user) {
-    throw new Error('Credenciales inválidas');
+    throw new Error("Correo o contraseña incorrectos");
   }
+
+  /* En un entorno real, aquí se verificaría el hash de bcrypt */
   const session = {
     userId: user.id,
-    username: user.username,
-    role: user.role,
+    nombre: user.nombre,
+    correo: user.correo,
+    rol: user.rol,
+    token: "mock-jwt-token-" + Date.now(),
     loggedInAt: new Date().toISOString(),
   };
-  localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+
+  appState.setSession(session);
   return session;
 }
 
-function logout() {
-  localStorage.removeItem(SESSION_KEY);
+/* ============================================================
+   Cerrar sesión
+   ============================================================ */
+export function logout() {
+  appState.clearSession();
 }
 
-function getSession() {
-  try {
-    return JSON.parse(localStorage.getItem(SESSION_KEY));
-  } catch {
-    return null;
+/* ============================================================
+   Obtener usuario actual
+   ============================================================ */
+export function getCurrentUser() {
+  return appState.session;
+}
+
+export function isAuthenticated() {
+  return appState.isAuthenticated();
+}
+
+export function isProfesor() {
+  return appState.isProfesor();
+}
+
+/* ============================================================
+   Utilidad: simular delay de red
+   ============================================================ */
+function _delay(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/* ============================================================
+   Semilla de usuarios de prueba (solo si no hay usuarios)
+   ============================================================ */
+export function seedDemoUsers() {
+  const users = getUsers();
+  if (users.length === 0) {
+    const demo = [
+      {
+        id: "1",
+        nombre: "Felix Arocha",
+        correo: "profesor@ujap.edu",
+        rol: "profesor",
+        fechaRegistro: new Date().toISOString(),
+      },
+      {
+        id: "2",
+        nombre: "Estudiante Demo",
+        correo: "estudiante@ujap.edu",
+        rol: "estudiante",
+        fechaRegistro: new Date().toISOString(),
+      },
+    ];
+    saveUsers(demo);
   }
 }
-
-function isAuthenticated() {
-  return !!getSession();
-}
-
-function getCurrentUser() {
-  const session = getSession();
-  if (!session) return null;
-  return getUsers().find((u) => u.id === session.userId) || null;
-}
-
-window.acropolisAuth = {
-  register,
-  login,
-  logout,
-  getSession,
-  isAuthenticated,
-  getCurrentUser,
-  getUsers,
-};

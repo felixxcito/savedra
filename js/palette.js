@@ -1,93 +1,208 @@
 /* ============================================================
-   Módulo de paletas de colores (localStorage)
+   CONFIGURADOR DE PALETAS - CRUD y gestión
    ============================================================ */
-const PALETTES_KEY = 'acropolis_palettes';
-const CURRENT_PALETTE_KEY = 'acropolis_current_palette';
 
-const DEFAULT_COLORS = {
-  primary: '#2563eb',
-  secondary: '#64748b',
-  background: '#ffffff',
-  surface: '#f1f5f9',
-  text: '#0f172a',
-  accent: '#0ea5e9',
-  error: '#ef4444',
+import { appState } from "./state.js";
+import { DEFAULT_PALETTE } from "./config.js";
+import { applyPaletteColors } from "./theme.js";
+
+const COLOR_INPUTS = {
+  primary: null,
+  secondary: null,
+  accent: null,
+  background: null,
+  surface: null,
+  text: null,
+  textSecondary: null,
+  border: null,
+  error: null,
+  success: null,
+  warning: null,
+  info: null,
 };
 
-function getPalettes() {
-  try {
-    return JSON.parse(localStorage.getItem(PALETTES_KEY)) || [];
-  } catch {
-    return [];
-  }
+/* ============================================================
+   CRUD de paletas
+   ============================================================ */
+
+export function getPalettes() {
+  return appState.palettes;
 }
 
-function savePalettes(palettes) {
-  localStorage.setItem(PALETTES_KEY, JSON.stringify(palettes));
-}
-
-function createPalette(name, colors) {
-  const palettes = getPalettes();
+export function createPalette(name, colors) {
   const palette = {
     id: Date.now().toString(),
     name,
-    colors: { ...DEFAULT_COLORS, ...colors },
+    colors: { ...DEFAULT_PALETTE.colors, ...colors },
     createdAt: new Date().toISOString(),
   };
-  palettes.push(palette);
-  savePalettes(palettes);
+  appState.addPalette(palette);
   return palette;
 }
 
-function updatePalette(id, updates) {
-  const palettes = getPalettes();
-  const idx = palettes.findIndex((p) => p.id === id);
-  if (idx === -1) throw new Error('Paleta no encontrada');
-  palettes[idx] = { ...palettes[idx], ...updates };
-  savePalettes(palettes);
-  return palettes[idx];
+export function updatePalette(id, updates) {
+  return appState.updatePalette(id, updates);
 }
 
-function deletePalette(id) {
-  const palettes = getPalettes().filter((p) => p.id !== id);
-  savePalettes(palettes);
-  return palettes;
+export function deletePalette(id) {
+  appState.deletePalette(id);
 }
 
-function getPalette(id) {
-  return getPalettes().find((p) => p.id === id);
+export function getPalette(id) {
+  return appState.getPalette(id);
 }
 
-function setCurrentPalette(palette) {
-  localStorage.setItem(CURRENT_PALETTE_KEY, JSON.stringify(palette));
+export function setCurrentPalette(palette) {
+  appState.setCurrentPalette(palette);
   applyPalette(palette.colors);
 }
 
-function getCurrentPalette() {
-  try {
-    return JSON.parse(localStorage.getItem(CURRENT_PALETTE_KEY));
-  } catch {
-    return null;
-  }
+export function getCurrentPalette() {
+  return appState.currentPalette;
 }
 
-function applyPalette(colors) {
-  const root = document.documentElement;
-  Object.entries(colors).forEach(([key, value]) => {
-    root.style.setProperty(`--palette-${key}`, value);
+/* ============================================================
+   Aplicar paleta a variables CSS + evento
+   ============================================================ */
+export function applyPalette(colors) {
+  applyPaletteColors(colors);
+  window.dispatchEvent(new CustomEvent("paletteChanged", { detail: colors }));
+}
+
+/* ============================================================
+   Referencias a inputs de color del DOM
+   ============================================================ */
+export function bindColorInputs(elements) {
+  Object.assign(COLOR_INPUTS, elements);
+}
+
+export function getFormColors() {
+  const colors = {};
+  Object.entries(COLOR_INPUTS).forEach(([key, input]) => {
+    if (input) colors[key] = input.value;
   });
-  window.dispatchEvent(new CustomEvent('paletteChanged', { detail: colors }));
+  return colors;
 }
 
-window.acropolisPalette = {
-  getPalettes,
-  savePalettes,
-  createPalette,
-  updatePalette,
-  deletePalette,
-  getPalette,
-  setCurrentPalette,
-  getCurrentPalette,
-  applyPalette,
-  DEFAULT_COLORS,
-};
+export function setFormColors(colors) {
+  Object.entries(colors).forEach(([key, value]) => {
+    if (COLOR_INPUTS[key] && value) {
+      COLOR_INPUTS[key].value = value;
+    }
+  });
+}
+
+/* ============================================================
+   Renderizado de lista de paletas (inyección de HTML)
+   ============================================================ */
+export function renderPalettes(containerId, onUse, onEdit, onDelete) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  const palettes = getPalettes();
+
+  if (palettes.length === 0) {
+    container.innerHTML = `
+      <div class="no-palettes">
+        <p>No tienes paletas guardadas aún.</p>
+        <p class="form-text">Crea tu primera paleta usando el formulario de la izquierda.</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = palettes
+    .map(
+      (p) => `
+      <div class="palette-item">
+        <div>
+          <div class="palette-swatch" style="background:${p.colors.primary}"></div>
+        </div>
+        <div class="palette-info">
+          <div class="palette-name" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</div>
+          <div class="palette-meta">${new Date(p.createdAt).toLocaleDateString("es-VE", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+          })}</div>
+        </div>
+        <div class="palette-actions-group">
+          <button class="btn btn-sm btn-outline" onclick="window.appPaletteUse('${p.id}')">Usar</button>
+          <button class="btn btn-sm btn-outline" onclick="window.appPaletteEdit('${p.id}')">Editar</button>
+          <button class="btn btn-sm btn-danger" onclick="window.appPaletteDelete('${p.id}')">Eliminar</button>
+        </div>
+      </div>
+    `
+    )
+    .join("");
+
+  /* Exponer funciones globales para los botones inline */
+  window.appPaletteUse = (id) => {
+    const p = getPalette(id);
+    if (!p) return;
+    setFormColors(p.colors);
+    applyPalette(p.colors);
+    document.getElementById("palette-name").value = p.name;
+    window.appEditingId = p.id;
+    setCurrentPalette(p);
+  };
+
+  window.appPaletteEdit = (id) => {
+    const p = getPalette(id);
+    if (!p) return;
+    document.getElementById("palette-name").value = p.name;
+    setFormColors(p.colors);
+    window.appEditingId = p.id;
+  };
+
+  window.appPaletteDelete = async (id) => {
+    if (!confirm("¿Estás seguro de eliminar esta paleta?")) return;
+    deletePalette(id);
+    renderPalettes(containerId, onUse, onEdit, onDelete);
+  };
+}
+
+/* ============================================================
+   Manejo del formulario de crear/editar paleta
+   ============================================================ */
+export function handlePaletteForm(formId, onSave) {
+  const form = document.getElementById(formId);
+  if (!form) return;
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const nameInput = document.getElementById("palette-name");
+    const name = nameInput ? nameInput.value.trim() : "";
+
+    if (!name) {
+      alert("Ingresa un nombre para la paleta");
+      return;
+    }
+
+    const colors = getFormColors();
+    const editingId = window.appEditingId || null;
+
+    try {
+      if (editingId) {
+        updatePalette(editingId, { name, colors });
+        window.appEditingId = null;
+      } else {
+        createPalette(name, colors);
+      }
+
+      if (nameInput) nameInput.value = "";
+      onSave && onSave();
+      renderPalettes("palette-list");
+      alert("Paleta guardada correctamente");
+    } catch (err) {
+      alert(err.message);
+    }
+  });
+}
+
+function escapeHtml(text) {
+  const div = document.createElement("div");
+  div.textContent = text;
+  return div.innerHTML;
+}

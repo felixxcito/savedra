@@ -1,86 +1,137 @@
 /* ============================================================
-   Módulo Home - Acrópolis Programación III
+   HOME ACADÉMICO - Programación III (PRO04405)
+   Renderizado de la vista principal con metadatos, competencia,
+   unidades, estrategias y referencias.
    ============================================================ */
-const MATERIA = {
-  nombre: 'Programación III',
-  codigo: 'PRO04405',
-  universidad: 'Universidad José Antonio Páez',
-  facultad: 'Facultad de Ingeniería',
-  carrera: 'Carrera de Computación',
-  competencia:
-    'Diseña e implementa algoritmos robustos y eficientes de forma modular, para resolver problemas de ingeniería donde se describe de manera eficiente las fases de diseño, construcción y pruebas; utilizando para ello el paradigma de la programación orientada a objetos y otras herramientas actualizadas de la ciencia y tecnología de la computación.',
-  unidades: [
-    {
-      num: 'I',
-      nombre: 'Conceptos Básicos de Programación Orientada a Objetos',
-      descripcion:
-        'Define la Abstracción, Tipos de datos abstractos (TDA), Objetos y Clases, Encapsulamiento de la información, Control de acceso y visibilidad. Crea Clases a partir de los tipos de datos abstractos y objetos de las clases definidas.',
-    },
-    {
-      num: 'II',
-      nombre: 'Herencia',
-      descripcion:
-        'Identifica los mecanismos de herencia, herencia simple y múltiple, clase base, clase derivada y la jerarquía de clase. Realiza programas usando los mecanismos de herencia, herencia simple y múltiple, clase base, clase derivada y la jerarquía de clase.',
-    },
-    {
-      num: 'III',
-      nombre: 'Polimorfismo',
-      descripcion:
-        'Define polimorfismo, objetos polimórficos, sobrecarga y sobreposición, clases abstractas y métodos abstractos, mecanismos de herencia a partir de una clase abstracta, vínculos estáticos y dinámicos e Interfaz. Identifica en un programa los tipos de polimorfismo (inserciones, deleciones, cambios en el número de secuencias repetidas).',
-    },
-    {
-      num: 'IV',
-      nombre: 'Ambiente Gráfico',
-      descripcion:
-        'Define ambiente gráfico, componentes, contenedores, eventos. Crea un ambiente gráfico en Java. Distingue los diferentes elementos propios de una aplicación gráfica.',
-    },
-  ],
-};
 
-function renderHome() {
-  const container = document.getElementById('home-content');
+import { MATERIA } from "./config.js";
+
+/* ============================================================
+   Renderizar metadata de la materia
+   ============================================================ */
+function renderMeta() {
+  const container = document.getElementById("materia-meta");
   if (!container) return;
 
-  const unidadesHtml = MATERIA.unidades
-    .map(
-      (u) => `
-      <div class="unit-card">
-        <div class="unit-header">
-          <span class="unit-number">Unidad ${u.num}</span>
-          <span class="unit-name">${u.nombre}</span>
-        </div>
-        <p class="unit-description">${u.descripcion}</p>
-      </div>
-    `
-    )
-    .join('');
-
   container.innerHTML = `
-    <div class="home-header">
-      <h1>Acrópolis - ${MATERIA.nombre}</h1>
-      <div class="materia-meta">
-        <p><strong>Código:</strong> ${MATERIA.codigo}</p>
-        <p><strong>Universidad:</strong> ${MATERIA.universidad}</p>
-        <p><strong>Facultad:</strong> ${MATERIA.facultad}</p>
-        <p><strong>Carrera:</strong> ${MATERIA.carrera}</p>
-      </div>
+    <div class="meta-item">
+      <span class="label">Universidad</span>
+      <span class="value">${MATERIA.universidad}</span>
     </div>
-
-    <div class="competencia">
-      <h2>Competencia General</h2>
-      <p>${MATERIA.competencia}</p>
+    <div class="meta-item">
+      <span class="label">Facultad</span>
+      <span class="value">${MATERIA.facultad}</span>
     </div>
-
-    <div class="unidades-grid">
-      <h2>Unidades de Aprendizaje</h2>
-      <div class="unidades-list">
-        ${unidadesHtml}
-      </div>
+    <div class="meta-item">
+      <span class="label">Carrera</span>
+      <span class="value">${MATERIA.carrera}</span>
+    </div>
+    <div class="meta-item">
+      <span class="label">Unidad Curricular</span>
+      <span class="value">${MATERIA.unidadCurricular}</span>
+    </div>
+    <div class="meta-item">
+      <span class="label">Código</span>
+      <span class="value">${MATERIA.codigo}</span>
+    </div>
+    <div class="meta-item">
+      <span class="label">Carácter</span>
+      <span class="value">${MATERIA.caracter}</span>
+    </div>
+    <div class="meta-item">
+      <span class="label">Semestre</span>
+      <span class="value">${MATERIA.semestre}</span>
+    </div>
+    <div class="meta-item">
+      <span class="label">Créditos</span>
+      <span class="value">${MATERIA.creditos} UC</span>
+    </div>
+    <div class="meta-item">
+      <span class="label">Prelación</span>
+      <span class="value">${MATERIA.prelacion}</span>
+    </div>
+    <div class="meta-item">
+      <span class="label">Horas Teoría</span>
+      <span class="value">${MATERIA.horasSemanales.teoria} sem.</span>
+    </div>
+    <div class="meta-item">
+      <span class="label">Horas Práctica</span>
+      <span class="value">${MATERIA.horasSemanales.practica} sem.</span>
+    </div>
+    <div class="meta-item">
+      <span class="label">Horas Laboratorio</span>
+      <span class="value">${MATERIA.horasSemanales.laboratorio} sem.</span>
+    </div>
+    <div class="meta-item">
+      <span class="label">Horas Totales</span>
+      <span class="value">${MATERIA.horasTotalesSemestrales}</span>
     </div>
   `;
 }
 
-window.acropolisHome = {
-  renderHome,
-  MATERIA,
-};
+/* ============================================================
+   Renderizar competencia general
+   ============================================================ */
+function renderCompetencia() {
+  const container = document.getElementById("competencia-contenido");
+  if (!container) return;
+
+  container.innerHTML = `
+    <p>${MATERIA.competenciaGeneral}</p>
+  `;
+}
+
+/* ============================================================
+   Renderizar unidades de aprendizaje
+   ============================================================ */
+function renderUnidades() {
+  const container = document.getElementById("unidades-list");
+  if (!container) return;
+
+  container.innerHTML = MATERIA.unidades.map(
+    (u) => `
+    <div class="unit-card">
+      <div class="unit-header">
+        <span class="unit-badge">Unidad ${u.num}</span>
+        <span class="unit-name">${u.nombre}</span>
+      </div>
+      <p class="unit-description">${u.contenido}</p>
+    </div>
+    `
+  ).join("");
+}
+
+/* ============================================================
+   Renderizar estrategias metodológicas
+   ============================================================ */
+function renderEstrategias() {
+  const container = document.getElementById("estrategias-list");
+  if (!container) return;
+
+  container.innerHTML = MATERIA.estrategiasMetodologicas.map(
+    (e) => `<li>${e}</li>`
+  ).join("");
+}
+
+/* ============================================================
+   Renderizar referencias bibliográficas
+   ============================================================ */
+function renderReferencias() {
+  const container = document.getElementById("referencias-list");
+  if (!container) return;
+
+  container.innerHTML = MATERIA.referencias.map(
+    (r) => `<li>${r}</li>`
+  ).join("");
+}
+
+/* ============================================================
+   Entrada principal
+   ============================================================ */
+export function renderHome() {
+  renderMeta();
+  renderCompetencia();
+  renderUnidades();
+  renderEstrategias();
+  renderReferencias();
+}
